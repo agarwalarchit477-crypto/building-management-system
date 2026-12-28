@@ -1,0 +1,13 @@
+{
+  "name": "openbuilding-management",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "A local-first open-source building equipment register.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

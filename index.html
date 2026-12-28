@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An open-source, local-first building equipment register for facilities teams.">
+  <meta name="theme-color" content="#14243d">
+  <title>OpenBuilding — Equipment Register</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">OB</div>
+    <div>
+      <p class="eyebrow">OPEN-SOURCE FACILITY TOOLKIT</p>
+      <h1>OpenBuilding</h1>
+    </div>
+    <span class="local-badge">Local-first</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">BUILDING OPERATIONS</p>
+        <h2>Equipment register</h2>
+        <p class="muted">Keep a simple, searchable inventory of building assets across floors and systems.</p>
+      </div>
+      <button id="export-button" class="button button-secondary" type="button">Export CSV</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Inventory summary">
+      <article class="stat-card"><span class="stat-label">Total assets</span><strong id="stat-total">0</strong><span class="stat-note">All registered items</span></article>
+      <article class="stat-card"><span class="stat-label">Fire safety</span><strong id="stat-fire">0</strong><span class="stat-note">Tracked equipment</span></article>
+      <article class="stat-card"><span class="stat-label">Needs attention</span><strong id="stat-attention">0</strong><span class="stat-note">Marked for inspection</span></article>
+      <article class="stat-card"><span class="stat-label">Locations</span><strong id="stat-locations">0</strong><span class="stat-note">Unique floor / areas</span></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">REGISTER AN ITEM</p><h3 id="form-title">Add equipment</h3></div>
+        </div>
+        <form id="asset-form">
+          <label for="asset-name">Equipment name <span aria-hidden="true">*</span></label>
+          <input id="asset-name" name="name" maxlength="100" placeholder="e.g. Portable fire extinguisher" required>
+
+          <div class="field-row">
+            <div>
+              <label for="asset-category">System</label>
+              <select id="asset-category" name="category">
+                <option>Fire safety</option><option>Electrical</option><option>HVAC</option>
+                <option>Plumbing</option><option>Security</option><option>General</option>
+              </select>
+            </div>
+            <div>
+              <label for="asset-status">Condition</label>
+              <select id="asset-status" name="status">
+                <option value="Operational">Operational</option><option value="Inspection due">Inspection due</option>
+                <option value="Out of service">Out of service</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="asset-location">Floor / location <span aria-hidden="true">*</span></label>
+          <input id="asset-location" name="location" maxlength="100" placeholder="e.g. Basement 1 — Electrical room" required>
+
+          <label for="asset-notes">Notes <span class="optional">(optional)</span></label>
+          <textarea id="asset-notes" name="notes" rows="3" maxlength="500" placeholder="Asset ID, make, inspection reference, or other notes"></textarea>
+
+          <button class="button button-primary" type="submit">Add to register</button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy-note">Data stays in this browser on this device. Export a CSV backup before clearing browser data.</p>
+      </section>
+
+      <section class="panel inventory-panel" aria-labelledby="inventory-title">
+        <div class="panel-heading inventory-heading">
+          <div><p class="eyebrow">YOUR BUILDING</p><h3 id="inventory-title">Registered equipment</h3></div>
+          <span id="visible-count" class="count-pill">0 items</span>
+        </div>
+        <div class="filters">
+          <label class="search-label" for="search-input">Search</label>
+          <input id="search-input" type="search" placeholder="Search name, system, location…">
+          <label class="sr-only" for="category-filter">Filter by system</label>
+          <select id="category-filter">
+            <option value="">All systems</option><option>Fire safety</option><option>Electrical</option>
+            <option>HVAC</option><option>Plumbing</option><option>Security</option><option>General</option>
+          </select>
+          <label class="sr-only" for="status-filter">Filter by condition</label>
+          <select id="status-filter">
+            <option value="">All conditions</option><option>Operational</option><option>Inspection due</option><option>Out of service</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Equipment</th><th scope="col">System / location</th><th scope="col">Condition</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="asset-list"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">＋</div>
+            <strong>No equipment registered yet</strong>
+            <p>Add your first item using the form. Your records will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="disclaimer"><strong>Important:</strong> OpenBuilding is an inventory and record-keeping starter tool. It does not design, size, certify, or verify fire protection, electrical, structural, HVAC, or plumbing systems. Use qualified professionals and applicable local codes for engineering decisions.</section>
+  </main>
+  <footer>OpenBuilding · Community-built starter project · MIT License</footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
